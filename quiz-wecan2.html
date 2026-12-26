@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة شاملة We Can 2 — الصف الثاني</title>
+<style>
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(135deg,#fef9c3,#dbeafe);margin:0;padding:14px;color:#1f2937}
+.card{max-width:620px;margin:0 auto;background:#fff;border-radius:24px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,.1)}
+h1{font-size:21px;text-align:center;color:#115e59;margin:0 0 4px}
+.sub{text-align:center;color:#6b7280;font-size:13px;margin-bottom:14px}
+input{width:100%;padding:14px;border:3px solid #5eead4;border-radius:14px;font-size:18px;box-sizing:border-box;text-align:center}
+button.go{width:100%;padding:14px;border:none;border-radius:14px;background:#0d9488;color:#fff;font-size:18px;cursor:pointer;margin-top:12px}
+.spk{display:block;margin:6px auto;background:#3b82f6;color:#fff;border:none;border-radius:99px;padding:12px 26px;font-size:20px;cursor:pointer}
+.qpic{text-align:center;font-size:74px;margin:8px 0}
+.qword{direction:ltr;text-align:center;font-size:30px;font-weight:700;letter-spacing:1px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.opt{background:#f0fdfa;border:3px solid #99f6e4;border-radius:18px;padding:16px 8px;font-size:44px;cursor:pointer;text-align:center}
+.opt small{display:block;font-size:17px;direction:ltr;color:#374151;margin-top:4px;font-weight:600}
+.opt.ok{background:#dcfce7;border-color:#22c55e}
+.opt.bad{background:#fee2e2;border-color:#ef4444}
+.bar{height:12px;background:#e5e7eb;border-radius:99px;overflow:hidden}
+.fill{height:100%;background:#0d9488;transition:width .3s}
+.qar{text-align:center;font-size:23px;font-weight:800;color:#115e59;margin-top:8px;line-height:1.5}
+.qen{direction:ltr;text-align:center;font-size:25px;color:#6d28d9;font-weight:700;margin-top:2px}
+.badge{display:inline-block;background:#ede9fe;color:#6d28d9;border-radius:99px;padding:3px 12px;font-size:12px}
+.hide{display:none}
+.score{text-align:center;font-size:22px;color:#115e59;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+td,th{padding:7px;border-bottom:1px solid #e5e7eb;text-align:right}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🌟 مراجعة شاملة We Can 2 — الصف الثاني 🌟</h1>
+<div class="sub">الفصل الأول · المعلمة زينب الحنيني · الابتدائية الرابعة في الزلفي<br>Press 🔊 and listen to your teacher — no reading needed!</div>
+<div id="start">
+<input id="name" placeholder="Student name">
+<button class="go" onclick="start()">Start 🚀</button>
+</div>
+<div id="intro" class="hide" style="text-align:center">
+<div style="font-size:64px">👩‍🏫</div>
+<div id="introtext" style="font-size:21px;line-height:1.7;color:#374151;margin:10px 0;direction:ltr"></div>
+<button class="spk" onclick="speakIntro()">🔊 Listen to your teacher</button>
+<button class="go" onclick="beginQ()">Let's start ▶</button>
+</div>
+<div id="quiz" class="hide">
+<div class="bar"><div class="fill" id="fill" style="width:0%"></div></div>
+<div style="margin-top:8px"><span class="badge" id="skill"></span></div>
+<button class="spk" onclick="speakQ()">🔊 Listen</button>
+<div class="qar" id="qtext"></div>
+<div class="qen" id="qen"></div>
+<div class="qpic" id="pic"></div>
+<div class="qword" id="word"></div>
+<div class="opts" id="opts"></div>
+</div>
+<div id="end" class="hide">
+<div class="score" id="final"></div>
+<p style="text-align:center">📸 Take a photo of your result and send it to your teacher</p>
+<h3>📋 Your result for each skill</h3>
+<table id="skills"></table>
+<button class="go" onclick="location.reload()">Try again</button>
+</div>
+</div>
+<script>
+function say(t){try{speechSynthesis.cancel();const vs=speechSynthesis.getVoices();const v=vs.find(x=>/en[-_]GB/i.test(x.lang)&&/female|zira|samantha|google/i.test(x.name))||vs.find(x=>/google uk english female/i.test(x.name))||vs.find(x=>/^en[-_]US/i.test(x.lang)&&/female|zira|samantha|aria|jenny|google/i.test(x.name))||vs.find(x=>/^en/i.test(x.lang));t.split('|').forEach(p=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='en-US';if(v)u.voice=v;u.rate=0.78;u.pitch=1.05;speechSynthesis.speak(u)})}catch(e){}}
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+const Q=[{"sk": "مهارة 3: الأصوات المركبة", "say": "Listen|ship|Touch the ship", "pic": "", "word": "", "opts": [["🚢", ""], ["🐟", ""], ["🚗", ""]], "ans": 0, "why": "ship", "intro": "Two letters can make one sound: ch, sh, ph, wh. Listen carefully!"}, {"sk": "مهارة 4: الأصوات المركبة", "say": "Listen|phone|Touch the phone", "pic": "", "word": "", "opts": [["📚", ""], ["📱", ""], ["🍎", ""]], "ans": 1, "why": "phone", "intro": "More special sounds! Listen to the word and touch the right picture."}, {"sk": "مهارة 10: تقديم الآخرين", "say": "Listen and choose|This is Abdullah", "pic": "🤝", "word": "", "opts": [["🙂", "My name is Ali"], ["👋", "This is Abdullah"], ["🎂", "I am seven"]], "ans": 1, "why": "This is Abdullah", "intro": "When we meet a friend, we say: This is... Listen and choose."}, {"sk": "مهارة 34: الملابس", "say": "Listen|hat|Touch the hat", "pic": "", "word": "", "opts": [["👟", ""], ["👕", ""], ["🧢", ""]], "ans": 2, "why": "hat", "intro": "Let's talk about clothes! Listen to the word and find it."}, {"sk": "مهارة 73: الأعداد الترتيبية", "say": "Listen|first|Touch: first", "pic": "", "word": "", "opts": [["", "2nd"], ["", "1st"], ["", "3rd"]], "ans": 1, "why": "1st", "intro": "First, second, third! Listen and touch the right number."}, {"sk": "مهارة 74: الأصوات القصيرة والطويلة", "hideEn": 1, "say": "Listen|bike|Touch the right picture", "pic": "", "word": "", "opts": [["🍎", ""], ["🚲", ""], ["🍌", ""]], "ans": 1, "why": "bike", "intro": "Some sounds are short, and some are long. Listen slowly!"}, {"sk": "مهارة 76: مزج الحروف", "say": "Listen|green|Touch the green color", "pic": "", "word": "", "opts": [["🔴", ""], ["🟢", ""], ["🔵", ""]], "ans": 1, "why": "green", "intro": "Blends! Two letters together: gr, cr, fr. Listen to the word."}, {"sk": "مهارة 77: مزج الحروف", "say": "Listen|tree|Touch the tree", "pic": "", "word": "", "opts": [["🌳", ""], ["🚗", ""], ["🏠", ""]], "ans": 0, "why": "tree", "intro": "More blends: br, dr, tr. Listen carefully and choose."}, {"sk": "مهارة 78: أسئلة What Who Where", "say": "Listen|Where is the cat?|Choose the right answer", "pic": "🐱", "word": "", "opts": [["📦", "In the box"], ["🍽️", "It is red"], ["🔢", "It is six"]], "ans": 0, "why": "In the box", "intro": "Questions with What, Who and Where. Listen to the question!"}, {"sk": "مهارة 80: التحدث عن الناس", "say": "Listen|She is a teacher|Touch the teacher", "pic": "", "word": "", "opts": [["👨‍⚕️", ""], ["👩‍🏫", ""], ["👮", ""]], "ans": 1, "why": "teacher", "intro": "We talk about people with: He is, She is. Listen!"}, {"sk": "مهارة 81: الألعاب وأدوات الفصل", "say": "Listen|ball|Touch the ball", "pic": "", "word": "", "opts": [["⚽", ""], ["📖", ""], ["✏️", ""]], "ans": 0, "why": "ball", "intro": "Toys, games and classroom things. Listen and find them!"}, {"sk": "مهارة 84: الملكية have", "say": "Listen|I have a car|Touch the car", "pic": "", "word": "", "opts": [["🚗", ""], ["🚲", ""], ["🚌", ""]], "ans": 0, "why": "car", "intro": "I have, you have! Listen to what I have and touch it."}, {"sk": "مهارة 89: ما أحب وما لا أحب", "say": "Listen|I like apples|Touch the apples", "pic": "", "word": "", "opts": [["🍌", ""], ["🍇", ""], ["🍎", ""]], "ans": 2, "why": "apples", "intro": "What do you like? Listen: I like... and choose."}, {"sk": "مهارة 90: الطعام مع want", "say": "Listen|I want a sandwich|Touch the sandwich", "pic": "", "word": "", "opts": [["🍕", ""], ["🥪", ""], ["🍩", ""]], "ans": 1, "why": "sandwich", "intro": "Yummy food! Listen: I want... and touch the food."}, {"sk": "مهارة 91: الاقتراح Let's", "say": "Listen|Let's play|Touch the right picture", "pic": "", "word": "", "opts": [["😴", ""], ["📚", ""], ["⚽", ""]], "ans": 2, "why": "play", "intro": "Let's is for ideas with friends: Let's play! Listen."}, {"sk": "مهارة 95: التحية حسب الوقت", "say": "Listen|Good morning|Touch the morning", "pic": "", "word": "", "opts": [["🌅", ""], ["🌙", ""], ["🌇", ""]], "ans": 0, "why": "morning", "intro": "We say Good morning, Good afternoon, Good night. Listen!"}, {"sk": "مهارة 96: أوقات اليوم", "say": "Listen|night|Touch the night", "pic": "", "word": "", "opts": [["☀️", ""], ["🌙", ""], ["🌧️", ""]], "ans": 1, "why": "night", "intro": "Morning, afternoon, evening, night. Listen and choose."}, {"sk": "مهارة 98: المضارع المستمر", "say": "Listen|She is running|Touch the right picture", "pic": "", "word": "", "opts": [["🪑", ""], ["😴", ""], ["🏃‍♀️", ""]], "ans": 2, "why": "running", "intro": "What is happening now? She is running! Listen carefully."}, {"sk": "مهارة 100: الملكية Whose", "say": "Listen|Whose hat is this?|Choose the right answer", "pic": "🧢", "word": "", "opts": [["👦", "the boy's"], ["👧", "the girl's"], ["👩‍🏫", "the teacher's"]], "ans": 0, "why": "the boy's", "intro": "Whose is this? It is the boy's. Listen to the question!"}, {"sk": "مهارة 101: متابعة النص المسموع", "say": "Listen|The bird can fly|Touch the bird", "pic": "", "word": "", "opts": [["🐦", ""], ["🐟", ""], ["🐱", ""]], "ans": 0, "why": "bird", "intro": "Listen to the sentence and follow it. Touch the right picture."}, {"sk": "مهارة 103: قراءة الجمل وفهمها", "say": "Read the sentence|The cat is fat|Touch the right picture", "pic": "", "word": "The cat is fat.", "opts": [["🐱", ""], ["🐶", ""], ["🐭", ""]], "ans": 0, "why": "cat", "intro": "Now read a short sentence yourself, and touch its picture."}, {"sk": "مهارة 105: إملاء الكلمات", "say": "Listen|cat|Choose the right spelling", "pic": "🐱", "word": "", "opts": [["", "cta"], ["", "cat"], ["", "tac"]], "ans": 1, "why": "cat", "intro": "Spelling time! Listen to the word and choose its letters."}, {"sk": "مهارة 106: إكمال الفقرة", "say": "Choose the right word", "pic": "", "word": "I ___ a boy.", "opts": [["", "am"], ["", "is"], ["", "are"]], "ans": 0, "why": "am", "intro": "One word is missing! Read and choose the right word."}, {"sk": "مهارة 107: جمل المعلومات الشخصية", "say": "Choose the right word", "pic": "", "word": "My name ___ Sara.", "opts": [["", "are"], ["", "am"], ["", "is"]], "ans": 2, "why": "is", "intro": "Sentences about you! Read and choose the right word."}, {"sk": "مهارة 108: علامات الترقيم", "say": "Choose the right sentence", "pic": "", "word": "", "opts": [["", "what is your name?"], ["", "What is your name?"], ["", "What is your name"]], "ans": 1, "why": "What is your name?", "intro": "Sentences start with a big letter and end with a mark. Look well!"}, {"sk": "مهارة 109: إجابات قصيرة", "say": "Listen|Are you happy?|Choose the right answer", "pic": "😊", "word": "", "opts": [["", "Yes, I am"], ["", "No, it is a cat"], ["", "I am seven"]], "ans": 0, "why": "Yes, I am", "intro": "Short answers: Yes, I am. No, I'm not. Listen to the question!"}, {"sk": "مهارة 111: أسماء الإشارة", "say": "Listen and choose|These are apples", "pic": "🍎🍎", "word": "", "opts": [["", "These are apples"], ["", "That is an apple"], ["", "This is a banana"]], "ans": 0, "why": "These are apples", "intro": "This is near, that is far. Look at the picture and choose."}, {"sk": "مهارة 112: الربط بـ and", "say": "Choose the right word", "pic": "☕", "word": "I like tea ___ coffee.", "opts": [["", "and"], ["", "is"], ["", "am"]], "ans": 0, "why": "and", "intro": "The word 'and' joins ideas together. Read and choose."}];
+let i=0,score=0,name="",res={};
+function start(){name=document.getElementById('name').value.trim();if(!name){alert('Write the student name');return}document.getElementById('start').classList.add('hide');document.getElementById('quiz').classList.remove('hide');show()}
+function speakQ(){say(Q[i].say)}
+let seenSk={};let curIntro='';
+function speakIntro(){say(curIntro)}
+function beginQ(){document.getElementById('intro').classList.add('hide');document.getElementById('quiz').classList.remove('hide');show()}
+function show(){const qq=Q[i];if(qq.intro&&!seenSk[qq.sk]){seenSk[qq.sk]=1;curIntro=qq.intro;document.getElementById('quiz').classList.add('hide');document.getElementById('intro').classList.remove('hide');document.getElementById('introtext').textContent=qq.intro;setTimeout(()=>say(curIntro),350);return}const q=Q[i];document.getElementById('fill').style.width=(i/Q.length*100)+'%';document.getElementById('skill').textContent=q.sk+' · سؤال '+(i+1)+' من '+Q.length;const sg=q.say.split('|');document.getElementById('qtext').textContent=q.hideEn?'':sg.filter(x=>/[A-Za-z]/.test(x)).join(' ');document.getElementById('qen').textContent='';document.getElementById('qen').textContent=q.hideEn?'':sg.filter(x=>/[A-Za-z]/.test(x)).join(' ');document.getElementById('pic').textContent=q.pic;document.getElementById('word').textContent=q.word;const o=document.getElementById('opts');o.innerHTML='';q.opts.forEach((t,idx)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=(t[0]?t[0]:'')+(t[1]?'<small>'+t[1]+'</small>':'');b.onclick=()=>{if(t[1])say(t[1]);pick(b,idx)};o.appendChild(b)});setTimeout(()=>say(q.say),350)}
+function pick(b,idx){const q=Q[i];document.querySelectorAll('.opt').forEach(x=>x.disabled=true);const ok=idx===q.ans;if(ok){b.classList.add('ok');score++}else{b.classList.add('bad');document.querySelectorAll('.opt')[q.ans].classList.add('ok')}if(!res[q.sk])res[q.sk]={c:0,t:0};res[q.sk].t++;if(ok)res[q.sk].c++;setTimeout(()=>{i++;if(i<Q.length)show();else finish()},1100)}
+function finish(){document.getElementById('quiz').classList.add('hide');document.getElementById('end').classList.remove('hide');document.getElementById('final').textContent='Well done, '+name+'! Your score: '+score+' / '+Q.length;say('Well done!');document.getElementById('skills').innerHTML='<tr><th>Skill</th><th>Result</th></tr>'+Object.keys(res).map(k=>{const r=res[k];const p=r.c/r.t;return '<tr><td>'+k+'</td><td>'+r.c+'/'+r.t+'</td><td>'+lv+'</td></tr>'}).join('')}
+</script>
+</body>
+</html>
